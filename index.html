@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaMind AI — The Future Works With You.</title>
+<meta name="description" content="Automate workflows, generate content, analyze data and build smarter businesses using next-generation artificial intelligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --bg:#050816;
+  --bg-2:#080b1e;
+  --primary:#6C63FF;
+  --secondary:#00D4FF;
+  --accent:#9D4EDD;
+  --text:#ffffff;
+  --text-dim:rgba(255,255,255,0.65);
+  --text-dimmer:rgba(255,255,255,0.42);
+  --glass:rgba(255,255,255,0.045);
+  --glass-border:rgba(255,255,255,0.09);
+  --radius:20px;
+  --ease:cubic-bezier(.16,.84,.44,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  position:relative;
+  cursor:default;
+}
+::selection{background:var(--primary);color:#fff;}
+h1,h2,h3,h4,.font-display{font-family:'Space Grotesk',sans-serif;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+img{max-width:100%;display:block;}
+.container{width:100%;max-width:1280px;margin:0 auto;padding:0 32px;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:10px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--primary),var(--secondary));border-radius:10px;}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+}
+
+/* ===== Loading Screen ===== */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  transition:opacity .8s var(--ease), visibility .8s var(--ease);
+}
+#loader.hidden{opacity:0;visibility:hidden;}
+.loader-mark{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:2rem;letter-spacing:-.02em;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:loaderFade .6s var(--ease) forwards .1s;
+}
+.loader-orb{
+  width:14px;height:14px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  box-shadow:0 0 24px 6px rgba(108,99,255,.6);
+  animation:orbPulse 1.4s ease-in-out infinite;
+}
+@keyframes orbPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.4);}}
+@keyframes loaderFade{to{opacity:1;}}
+.loader-bar{
+  margin-top:28px;width:220px;height:2px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;
+  opacity:0;animation:loaderFade .6s var(--ease) forwards .3s;
+}
+.loader-bar-fill{
+  height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+  animation:loadFill 1.4s var(--ease) forwards .4s;
+}
+@keyframes loadFill{to{width:100%;}}
+
+/* ===== Ambient background ===== */
+.aurora-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.aurora-blob{
+  position:absolute;border-radius:50%;filter:blur(110px);opacity:.35;
+  animation:auroraDrift 22s ease-in-out infinite alternate;
+}
+.aurora-1{width:560px;height:560px;background:var(--primary);top:-160px;left:-120px;animation-duration:26s;}
+.aurora-2{width:600px;height:600px;background:var(--secondary);top:20%;right:-200px;animation-duration:30s;animation-delay:-6s;}
+.aurora-3{width:520px;height:520px;background:var(--accent);bottom:-180px;left:30%;animation-duration:24s;animation-delay:-12s;}
+@keyframes auroraDrift{
+  0%{transform:translate(0,0) scale(1);}
+  50%{transform:translate(60px,-40px) scale(1.15);}
+  100%{transform:translate(-50px,30px) scale(0.95);}
+}
+.particles{position:fixed;inset:0;z-index:0;pointer-events:none;}
+.particle{
+  position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.5);
+  animation:floatParticle linear infinite;
+}
+@keyframes floatParticle{
+  0%{transform:translateY(0) translateX(0);opacity:0;}
+  10%{opacity:.7;}
+  90%{opacity:.5;}
+  100%{transform:translateY(-100vh) translateX(20px);opacity:0;}
+}
+
+/* cursor glow */
+#cursor-glow{
+  position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(108,99,255,.10),transparent 70%);
+  transform:translate(-50%,-50%);
+  transition:opacity .3s ease;
+  will-change:transform;
+}
+@media (max-width:900px){#cursor-glow{display:none;}}
+
+/* scroll progress */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary),var(--accent));
+  width:0%;z-index:2000;
+  box-shadow:0 0 10px rgba(108,99,255,.7);
+}
+
+/* ===== Nav ===== */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:900;
+  padding:20px 0;
+  transition:background .4s ease, backdrop-filter .4s ease, padding .4s ease, border-color .4s ease;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{
+  background:rgba(5,8,22,.72);
+  backdrop-filter:blur(18px) saturate(160%);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  padding:14px 0;
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;}
+.logo-mark{
+  width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  position:relative;box-shadow:0 0 20px rgba(108,99,255,.5);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-mark::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff;opacity:.9;}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{
+  font-size:.92rem;color:var(--text-dim);font-weight:500;position:relative;padding:4px 0;
+  transition:color .3s ease;
+}
+.nav-links a::after{
+  content:"";position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--secondary);
+  transition:width .35s var(--ease);
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:1100;}
+.nav-toggle span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s ease;}
+
+/* ===== Buttons ===== */
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 28px;border-radius:100px;font-weight:600;font-size:.92rem;
+  transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  box-shadow:0 8px 30px rgba(108,99,255,.35);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(108,99,255,.55);}
+.btn-ghost{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:#fff;
+  backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px);}
+.btn-sm{padding:10px 20px;font-size:.85rem;}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none;}
+@keyframes rippleAnim{to{transform:scale(3.5);opacity:0;}}
+
+/* ===== Section generic ===== */
+section{position:relative;z-index:1;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--secondary);
+  padding:7px 16px;border-radius:100px;
+  background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.22);
+  margin-bottom:22px;
+}
+.section-head{max-width:660px;margin:0 auto 64px;text-align:center;}
+.section-head h2{
+  font-size:clamp(2rem,4.2vw,3rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-bottom:18px;
+}
+.section-head p{color:var(--text-dim);font-size:1.08rem;line-height:1.7;}
+.gradient-text{
+  background:linear-gradient(135deg,var(--primary),var(--secondary) 50%,var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-blur{opacity:0;filter:blur(14px);transform:translateY(24px);transition:opacity 1s var(--ease), filter 1s var(--ease), transform 1s var(--ease);}
+.reveal-blur.in{opacity:1;filter:blur(0);transform:translateY(0);}
+.stagger .reveal:nth-child(1){transition-delay:.05s;}
+.stagger .reveal:nth-child(2){transition-delay:.14s;}
+.stagger .reveal:nth-child(3){transition-delay:.23s;}
+.stagger .reveal:nth-child(4){transition-delay:.32s;}
+.stagger .reveal:nth-child(5){transition-delay:.41s;}
+.stagger .reveal:nth-child(6){transition-delay:.5s;}
+.stagger .reveal:nth-child(7){transition-delay:.59s;}
+.stagger .reveal:nth-child(8){transition-delay:.68s;}
+
+/* glass card base */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-radius:var(--radius);
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:150px 0 90px;
+  position:relative;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 18px 8px 8px;border-radius:100px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  font-size:.83rem;color:var(--text-dim);margin-bottom:28px;
+}
+.hero-badge .pill{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;font-weight:700;font-size:.72rem;padding:3px 10px;border-radius:100px;
+}
+.hero h1{
+  font-size:clamp(2.6rem,5.6vw,4.6rem);
+  font-weight:700;line-height:1.06;letter-spacing:-.03em;
+  margin-bottom:26px;
+}
+.hero h1 span{display:block;overflow:hidden;}
+.hero h1 span b{
+  display:inline-block;font-weight:700;
+  animation:wordUp .9s var(--ease) both;
+}
+@keyframes wordUp{from{transform:translateY(110%);}to{transform:translateY(0);}}
+.hero p.lead{
+  font-size:1.15rem;line-height:1.75;color:var(--text-dim);max-width:520px;margin-bottom:38px;
+  opacity:0;animation:fadeUp .9s var(--ease) forwards 1s;
+}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .9s var(--ease) forwards 1.15s;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero-stats{
+  display:flex;gap:40px;margin-top:52px;flex-wrap:wrap;
+  opacity:0;animation:fadeUp .9s var(--ease) forwards 1.3s;
+}
+.hero-stats div b{
+  display:block;font-family:'Space Grotesk',sans-serif;font-size:1.9rem;font-weight:700;
+  background:linear-gradient(135deg,#fff,var(--secondary));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-stats div span{font-size:.82rem;color:var(--text-dimmer);}
+
+/* hero visual */
+.hero-visual{position:relative;height:560px;opacity:0;animation:fadeUp 1.1s var(--ease) forwards .5s;}
+.hero-visual-glow{
+  position:absolute;inset:0;margin:auto;width:70%;height:70%;
+  background:radial-gradient(circle,rgba(108,99,255,.35),transparent 70%);
+  filter:blur(50px);z-index:0;
+}
+.dash-main{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:100%;max-width:440px;
+  border-radius:22px;padding:22px;
+  z-index:2;
+  box-shadow:0 30px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset;
+  animation:floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard{0%,100%{transform:translate(-50%,-50%) translateY(0);}50%{transform:translate(-50%,-50%) translateY(-14px);}}
+.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.dash-dots{display:flex;gap:6px;}
+.dash-dots span{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);}
+.dash-title{font-size:.78rem;color:var(--text-dimmer);font-weight:600;letter-spacing:.05em;}
+.dash-chart{
+  height:130px;border-radius:14px;
+  background:linear-gradient(180deg,rgba(108,99,255,.14),rgba(108,99,255,0));
+  border:1px solid var(--glass-border);
+  position:relative;overflow:hidden;margin-bottom:16px;padding:14px;
+}
+.dash-chart svg{width:100%;height:100%;}
+.dash-row{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;}
+.dash-mini{
+  flex:1;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);
+}
+.dash-mini b{display:block;font-size:1.1rem;font-family:'Space Grotesk',sans-serif;}
+.dash-mini span{font-size:.72rem;color:var(--text-dimmer);}
+.up{color:#3DDC97;}
+
+.float-card{
+  position:absolute;padding:14px 16px;border-radius:16px;z-index:3;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+  animation:floatCard2 5s ease-in-out infinite;
+}
+@keyframes floatCard2{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.float-1{top:18px;left:-10px;animation-delay:.2s;}
+.float-2{bottom:36px;right:-18px;animation-delay:1s;}
+.float-3{bottom:-8px;left:24px;animation-delay:2s;}
+.float-icon{
+  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));font-size:.95rem;flex-shrink:0;
+}
+.float-card b{display:block;font-size:.85rem;}
+.float-card span{font-size:.7rem;color:var(--text-dimmer);}
+
+/* trust / marquee */
+.trust{padding:70px 0;border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);}
+.trust p.trust-label{text-align:center;color:var(--text-dimmer);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:38px;}
+.marquee{overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);}
+.marquee-track{display:flex;gap:80px;width:max-content;animation:marqueeScroll 26s linear infinite;}
+@keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-track span{
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.4rem;color:var(--text-dimmer);
+  display:flex;align-items:center;gap:10px;filter:grayscale(1);opacity:.55;transition:opacity .3s ease;white-space:nowrap;
+}
+.marquee-track span:hover{opacity:1;}
+
+/* features */
+.features{padding:150px 0 120px;}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.feature-card{
+  padding:30px 26px;position:relative;overflow:hidden;
+  transition:transform .45s var(--ease), border-color .45s ease, background .45s ease;
+}
+.feature-card::before{
+  content:"";position:absolute;inset:0;border-radius:var(--radius);padding:1px;
+  background:linear-gradient(135deg,var(--primary),transparent 40%,var(--secondary));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s ease;
+}
+.feature-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.07);}
+.feature-card:hover::before{opacity:1;}
+.feature-icon{
+  width:52px;height:52px;border-radius:14px;margin-bottom:22px;
+  display:flex;align-items:center;justify-content:center;font-size:1.25rem;
+  background:linear-gradient(135deg,rgba(108,99,255,.22),rgba(0,212,255,.14));
+  border:1px solid var(--glass-border);color:var(--secondary);
+  transition:transform .4s var(--ease);
+}
+.feature-card:hover .feature-icon{transform:scale(1.1) rotate(-6deg);color:#fff;}
+.feature-card h3{font-size:1.12rem;font-weight:600;margin-bottom:10px;}
+.feature-card p{font-size:.88rem;color:var(--text-dim);line-height:1.65;}
+
+/* how it works */
+.how{padding:120px 0;}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;position:relative;}
+.timeline::before{
+  content:"";position:absolute;top:34px;left:12%;right:12%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--glass-border) 15%,var(--glass-border) 85%,transparent);
+}
+.step{position:relative;text-align:center;padding:0 12px;}
+.step-num{
+  width:68px;height:68px;border-radius:50%;margin:0 auto 26px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.3rem;
+  background:var(--bg);border:1px solid var(--glass-border);position:relative;z-index:2;
+}
+.step:hover .step-num{background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 0 30px rgba(108,99,255,.5);}
+.step h3{font-size:1.2rem;margin-bottom:12px;font-weight:600;}
+.step p{color:var(--text-dim);font-size:.92rem;line-height:1.65;max-width:280px;margin:0 auto;}
+
+/* dashboard preview */
+.dashboard-preview{padding:120px 0;}
+.dp-frame{
+  border-radius:28px;padding:28px;position:relative;overflow:hidden;
+  box-shadow:0 40px 100px rgba(0,0,0,.5);
+}
+.dp-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;flex-wrap:wrap;gap:14px;}
+.dp-tabs{display:flex;gap:8px;background:rgba(255,255,255,.04);padding:5px;border-radius:12px;}
+.dp-tabs span{padding:8px 16px;border-radius:9px;font-size:.82rem;color:var(--text-dimmer);}
+.dp-tabs span.active{background:rgba(255,255,255,.08);color:#fff;}
+.dp-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;}
+.dp-col{display:flex;flex-direction:column;gap:20px;}
+.dp-card{padding:22px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid var(--glass-border);}
+.dp-card h4{font-size:.85rem;color:var(--text-dimmer);font-weight:500;margin-bottom:16px;display:flex;justify-content:space-between;}
+.dp-big-num{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;margin-bottom:6px;}
+.dp-bars{display:flex;align-items:flex-end;gap:8px;height:120px;}
+.dp-bars i{
+  flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--secondary),var(--primary));
+  opacity:.85;transition:transform .3s ease;
+}
+.dp-bars i:hover{transform:scaleY(1.05);opacity:1;}
+.dp-list{display:flex;flex-direction:column;gap:14px;}
+.dp-list-item{display:flex;align-items:center;gap:12px;font-size:.85rem;}
+.dp-list-item .dot{width:8px;height:8px;border-radius:50%;background:var(--secondary);flex-shrink:0;}
+.dp-list-item span.time{margin-left:auto;color:var(--text-dimmer);font-size:.76rem;}
+.dp-msg{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;}
+.dp-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--primary));flex-shrink:0;}
+.dp-msg p{font-size:.8rem;color:var(--text-dim);line-height:1.5;}
+
+/* benefits */
+.benefits{padding:120px 0;}
+.benefits-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+.benefit-illustration{
+  position:relative;height:440px;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(108,99,255,.16),rgba(0,212,255,.06));
+  border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.08);border-radius:50%;}
+.orbit-1{width:180px;height:180px;animation:spin 18s linear infinite;}
+.orbit-2{width:280px;height:280px;animation:spin 26s linear infinite reverse;}
+.orbit-3{width:380px;height:380px;animation:spin 34s linear infinite;}
+@keyframes spin{from{transform:rotate(0);}to{transform:rotate(360deg);}}
+.orbit-dot{
+  position:absolute;width:14px;height:14px;border-radius:50%;top:-7px;left:calc(50% - 7px);
+  background:linear-gradient(135deg,var(--primary),var(--secondary));box-shadow:0 0 18px rgba(108,99,255,.7);
+}
+.core{
+  width:96px;height:96px;border-radius:50%;position:relative;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--primary) 45%,var(--accent));
+  box-shadow:0 0 70px rgba(108,99,255,.6);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  animation:corePulse 3s ease-in-out infinite;
+}
+@keyframes corePulse{0%,100%{box-shadow:0 0 60px rgba(108,99,255,.5);}50%{box-shadow:0 0 90px rgba(0,212,255,.65);}}
+.benefit-list{display:flex;flex-direction:column;gap:22px;}
+.benefit-item{display:flex;gap:18px;align-items:flex-start;padding:18px;border-radius:16px;transition:background .35s ease, transform .35s ease;}
+.benefit-item:hover{background:var(--glass);transform:translateX(6px);}
+.benefit-icon{
+  width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(108,99,255,.25),rgba(157,78,221,.18));color:var(--secondary);font-size:1.1rem;
+}
+.benefit-item h4{font-size:1.05rem;margin-bottom:6px;font-weight:600;}
+.benefit-item p{font-size:.87rem;color:var(--text-dim);line-height:1.6;}
+
+/* integrations */
+.integrations{padding:120px 0;}
+.integration-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.integration-card{
+  padding:26px 18px;text-align:center;transition:transform .4s var(--ease), background .4s ease;
+}
+.integration-card:hover{transform:translateY(-6px) scale(1.03);background:rgba(255,255,255,.07);}
+.integration-icon{
+  width:52px;height:52px;border-radius:14px;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--glass-border);
+}
+.integration-card span{font-size:.85rem;color:var(--text-dim);font-weight:500;}
+
+/* testimonials */
+.testimonials{padding:120px 0;}
+.t-carousel{position:relative;max-width:780px;margin:0 auto;overflow:hidden;}
+.t-track{display:flex;transition:transform .7s var(--ease);}
+.t-slide{min-width:100%;padding:8px;}
+.t-card{padding:42px;text-align:center;}
+.t-stars{color:#FFC857;margin-bottom:22px;font-size:.95rem;letter-spacing:3px;}
+.t-quote{font-size:1.18rem;line-height:1.75;font-weight:400;margin-bottom:30px;color:#f2f2ff;}
+.t-person{display:flex;align-items:center;justify-content:center;gap:14px;}
+.t-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--glass-border);}
+.t-person div{text-align:left;}
+.t-person b{display:block;font-size:.92rem;}
+.t-person span{font-size:.78rem;color:var(--text-dimmer);}
+.t-dots{display:flex;justify-content:center;gap:10px;margin-top:34px;}
+.t-dots button{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);transition:.35s ease;}
+.t-dots button.active{background:linear-gradient(135deg,var(--primary),var(--secondary));width:26px;border-radius:5px;}
+
+/* pricing */
+.pricing{padding:120px 0;}
+.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:56px;}
+.toggle-wrap span{font-size:.92rem;color:var(--text-dim);font-weight:500;}
+.toggle-wrap span.active-label{color:#fff;}
+.switch{
+  width:54px;height:30px;border-radius:100px;background:rgba(255,255,255,.08);border:1px solid var(--glass-border);
+  position:relative;cursor:pointer;
+}
+.switch::after{
+  content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));transition:transform .35s var(--ease);
+}
+.switch.on::after{transform:translateX(24px);}
+.save-badge{font-size:.7rem;background:rgba(61,220,151,.15);color:#3DDC97;padding:3px 9px;border-radius:100px;font-weight:600;}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;}
+.price-card{padding:38px 30px;position:relative;transition:transform .4s var(--ease);}
+.price-card:hover{transform:translateY(-8px);}
+.price-card.highlighted{
+  border:1px solid rgba(108,99,255,.5);
+  background:linear-gradient(180deg,rgba(108,99,255,.1),rgba(0,212,255,.03));
+  transform:scale(1.045);
+  box-shadow:0 30px 70px rgba(108,99,255,.25);
+}
+.price-card.highlighted:hover{transform:scale(1.045) translateY(-8px);}
+.price-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;font-size:.72rem;font-weight:700;
+  padding:6px 16px;border-radius:100px;letter-spacing:.03em;white-space:nowrap;
+}
+.plan-name{font-size:1.05rem;font-weight:600;margin-bottom:8px;color:var(--text-dim);}
+.plan-price{font-family:'Space Grotesk',sans-serif;font-size:2.6rem;font-weight:700;margin-bottom:6px;display:flex;align-items:baseline;gap:4px;}
+.plan-price span{font-size:.95rem;font-weight:500;color:var(--text-dimmer);}
+.plan-desc{font-size:.85rem;color:var(--text-dimmer);margin-bottom:28px;}
+.plan-features{display:flex;flex-direction:column;gap:14px;margin-bottom:32px;}
+.plan-features li{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;color:var(--text-dim);}
+.plan-features li i{color:var(--secondary);margin-top:3px;font-size:.8rem;}
+.price-card .btn{width:100%;}
+
+/* FAQ */
+.faq{padding:120px 0;}
+.faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:14px;}
+.faq-item{padding:6px 26px;overflow:hidden;transition:background .3s ease;}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;padding:20px 0;cursor:pointer;gap:20px;
+}
+.faq-q h4{font-size:1rem;font-weight:600;}
+.faq-q .icon{
+  width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.06);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:transform .4s var(--ease), background .3s ease;
+}
+.faq-item.open .faq-q .icon{transform:rotate(135deg);background:linear-gradient(135deg,var(--primary),var(--secondary));}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease), padding .5s var(--ease);}
+.faq-a p{padding-bottom:22px;color:var(--text-dim);font-size:.9rem;line-height:1.7;}
+.faq-item.open .faq-a{max-height:220px;}
+
+/* final CTA */
+.final-cta{padding:140px 0;text-align:center;}
+.cta-box{
+  max-width:820px;margin:0 auto;padding:80px 40px;border-radius:32px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,rgba(108,99,255,.16),rgba(0,212,255,.05));
+  border:1px solid var(--glass-border);
+}
+.cta-box::before{
+  content:"";position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(157,78,221,.35),transparent 70%);
+  top:-150px;right:-100px;filter:blur(40px);
+}
+.cta-box h2{font-size:clamp(2rem,4.4vw,3.2rem);font-weight:700;margin-bottom:22px;letter-spacing:-.02em;position:relative;}
+.cta-box p{color:var(--text-dim);font-size:1.05rem;margin-bottom:36px;position:relative;}
+.cta-box .btn{position:relative;}
+
+/* footer */
+footer{padding:80px 0 30px;border-top:1px solid var(--glass-border);}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:40px;margin-bottom:60px;}
+.footer-brand p{color:var(--text-dim);font-size:.88rem;line-height:1.7;margin:18px 0 24px;max-width:280px;}
+.social-row{display:flex;gap:10px;}
+.social-row a{
+  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  background:var(--glass);border:1px solid var(--glass-border);transition:.3s ease;font-size:.85rem;
+}
+.social-row a:hover{background:linear-gradient(135deg,var(--primary),var(--secondary));transform:translateY(-3px);}
+.footer-col h5{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dimmer);margin-bottom:20px;}
+.footer-col ul{display:flex;flex-direction:column;gap:12px;}
+.footer-col a{font-size:.88rem;color:var(--text-dim);transition:color .3s ease;}
+.footer-col a:hover{color:var(--secondary);}
+.newsletter-form{display:flex;gap:8px;margin-top:16px;}
+.newsletter-form input{
+  flex:1;padding:12px 14px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid var(--glass-border);
+  color:#fff;font-size:.85rem;outline:none;transition:border-color .3s ease;
+}
+.newsletter-form input:focus{border-color:var(--secondary);}
+.newsletter-form button{
+  width:44px;height:44px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));display:flex;align-items:center;justify-content:center;
+  transition:transform .3s ease;
+}
+.newsletter-form button:hover{transform:scale(1.08);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  padding-top:30px;border-top:1px solid var(--glass-border);font-size:.82rem;color:var(--text-dimmer);
+}
+.footer-bottom .legal-links{display:flex;gap:22px;}
+.footer-bottom .legal-links a{color:var(--text-dimmer);transition:color .3s ease;}
+.footer-bottom .legal-links a:hover{color:#fff;}
+
+/* focus visibility */
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--secondary);outline-offset:3px;border-radius:6px;}
+
+/* responsive */
+@media (max-width:1100px){
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .integration-grid{grid-template-columns:repeat(3,1fr);}
+  .dp-grid{grid-template-columns:1fr;}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{height:440px;order:-1;}
+  .benefits-grid{grid-template-columns:1fr;gap:50px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:800px){
+  .nav-links{
+    position:fixed;top:0;right:0;height:100vh;width:78%;max-width:320px;
+    background:rgba(5,8,22,.98);backdrop-filter:blur(20px);
+    flex-direction:column;justify-content:center;align-items:flex-start;padding:0 40px;gap:28px;
+    transform:translateX(100%);transition:transform .5s var(--ease);z-index:1050;
+    border-left:1px solid var(--glass-border);
+  }
+  .nav-links.open{transform:translateX(0);}
+  .nav-toggle{display:flex;}
+  .nav-cta .btn-ghost{display:none;}
+  .timeline{grid-template-columns:1fr;gap:50px;}
+  .timeline::before{display:none;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .price-card.highlighted{transform:scale(1);}
+  .price-card.highlighted:hover{transform:translateY(-8px);}
+}
+@media (max-width:640px){
+  .feature-grid{grid-template-columns:1fr;}
+  .integration-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:26px;}
+  .container{padding:0 20px;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark"><div class="loader-orb"></div>NovaMind AI</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div id="scroll-progress"></div>
+<div id="cursor-glow"></div>
+
+<div class="aurora-bg">
+  <div class="aurora-blob aurora-1"></div>
+  <div class="aurora-blob aurora-2"></div>
+  <div class="aurora-blob aurora-3"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<header id="header">
+  <div class="container nav-inner">
+    <a href="#" class="logo"><div class="logo-mark"></div>NovaMind AI</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how">How it Works</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#pricing" class="btn btn-ghost btn-sm">Log In</a>
+      <a href="#pricing" class="btn btn-primary btn-sm">Start Free</a>
+    </div>
+    <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-badge"><span class="pill">NEW</span> Introducing Workflow Builder 2.0</div>
+        <h1>
+          <span><b style="animation-delay:.15s">Supercharge</b></span>
+          <span><b style="animation-delay:.3s">Your Business</b></span>
+          <span><b class="gradient-text" style="animation-delay:.45s">with AI</b></span>
+        </h1>
+        <p class="lead">Automate workflows, generate content, analyze data and build smarter businesses using next-generation artificial intelligence.</p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn btn-primary">Start Free <i class="fa-solid fa-arrow-right"></i></a>
+          <a href="#dashboard" class="btn btn-ghost">Book Demo <i class="fa-regular fa-circle-play"></i></a>
+        </div>
+        <div class="hero-stats">
+          <div><b class="counter" data-target="14000">0</b><span>Businesses Automated</span></div>
+          <div><b class="counter" data-target="98">0</b><span>Uptime Reliability %</span></div>
+          <div><b class="counter" data-target="4200000">0</b><span>Tasks Run Monthly</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-visual-glow"></div>
+        <div class="dash-main glass">
+          <div class="dash-top">
+            <div class="dash-dots"><span></span><span></span><span></span></div>
+            <div class="dash-title">LIVE ANALYTICS</div>
+          </div>
+          <div class="dash-chart">
+            <svg viewBox="0 0 300 100" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.5"/>
+                  <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0,70 C30,50 50,80 80,55 C110,30 130,60 160,40 C190,20 210,45 240,25 C260,12 280,30 300,15 L300,100 L0,100 Z" fill="url(#chartFill)"/>
+              <path d="M0,70 C30,50 50,80 80,55 C110,30 130,60 160,40 C190,20 210,45 240,25 C260,12 280,30 300,15" fill="none" stroke="#6C63FF" stroke-width="2.4"/>
+            </svg>
+          </div>
+          <div class="dash-row">
+            <div class="dash-mini"><b>2,481</b><span>Active Tasks</span></div>
+            <div class="dash-mini"><b class="up">+32%</b><span>Efficiency</span></div>
+          </div>
+        </div>
+        <div class="float-card float-1 glass">
+          <div class="float-icon"><i class="fa-solid fa-robot"></i></div>
+          <div><b>AI Assistant</b><span>Optimizing workflow…</span></div>
+        </div>
+        <div class="float-card float-2 glass">
+          <div class="float-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div><b>Revenue +24%</b><span>vs last month</span></div>
+        </div>
+        <div class="float-card float-3 glass">
+          <div class="float-icon"><i class="fa-solid fa-bell"></i></div>
+          <div><b>3 New Insights</b><span>Ready to review</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="container">
+      <p class="trust-label">Trusted by teams at</p>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span><i class="fa-brands fa-google"></i> Google</span>
+        <span><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+        <span><i class="fa-brands fa-adobe"></i> Adobe</span>
+        <span><i class="fa-brands fa-shopify"></i> Shopify</span>
+        <span><i class="fa-brands fa-slack"></i> Slack</span>
+        <span><i class="fa-brands fa-hubspot"></i> HubSpot</span>
+        <span><i class="fa-brands fa-google"></i> Google</span>
+        <span><i class="fa-brands fa-microsoft"></i> Microsoft</span>
+        <span><i class="fa-brands fa-adobe"></i> Adobe</span>
+        <span><i class="fa-brands fa-shopify"></i> Shopify</span>
+        <span><i class="fa-brands fa-slack"></i> Slack</span>
+        <span><i class="fa-brands fa-hubspot"></i> HubSpot</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Capabilities</div>
+        <h2>Everything your business needs, <span class="gradient-text">in one platform</span></h2>
+        <p>Eight powerful modules that work together to automate, analyze, and accelerate every part of your business.</p>
+      </div>
+      <div class="feature-grid stagger">
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-comments"></i></div>
+          <h3>AI Chat</h3>
+          <p>Conversational AI that understands context and delivers instant, accurate answers to your team and customers.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-gears"></i></div>
+          <h3>Automation</h3>
+          <p>Design multi-step automations that trigger across your entire stack without writing a line of code.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-file-lines"></i></div>
+          <h3>Document AI</h3>
+          <p>Extract, summarize, and act on data buried inside contracts, invoices, and reports in seconds.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-chart-pie"></i></div>
+          <h3>AI Analytics</h3>
+          <p>Real-time predictive insights that surface the metrics that actually move your business forward.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3>Workflow Builder</h3>
+          <p>A visual canvas for building and deploying custom AI workflows tailored to your operations.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-image"></i></div>
+          <h3>Image Generator</h3>
+          <p>Produce on-brand visuals, product shots, and marketing creative in a fraction of the time.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-microphone"></i></div>
+          <h3>Voice AI</h3>
+          <p>Natural, low-latency voice agents that handle calls, transcriptions, and support around the clock.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon"><i class="fa-solid fa-plug"></i></div>
+          <h3>API Integration</h3>
+          <p>Connect NovaMind to your existing tools with a robust, developer-friendly API and webhooks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Process</div>
+        <h2>Live in <span class="gradient-text">three simple steps</span></h2>
+        <p>From sign up to full automation, NovaMind gets your business running on AI in minutes, not months.</p>
+      </div>
+      <div class="timeline">
+        <div class="step reveal">
+          <div class="step-num">01</div>
+          <h3>Sign Up</h3>
+          <p>Create your workspace in under a minute — no credit card, no setup fees, no waiting.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">02</div>
+          <h3>Connect Your Data</h3>
+          <p>Securely link your tools, files, and systems so NovaMind understands your business context.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">03</div>
+          <h3>Let AI Work</h3>
+          <p>Sit back as NovaMind automates tasks, surfaces insights, and works around the clock for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section class="dashboard-preview" id="dashboard">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Product</div>
+        <h2>Your entire business, <span class="gradient-text">on one screen</span></h2>
+        <p>A command center for tasks, analytics, and activity — built for speed and built for scale.</p>
+      </div>
+      <div class="dp-frame glass reveal-blur">
+        <div class="dp-topbar">
+          <div class="dp-tabs">
+            <span class="active">Overview</span>
+            <span>Tasks</span>
+            <span>Analytics</span>
+            <span>Messages</span>
+          </div>
+          <div class="btn btn-ghost btn-sm"><i class="fa-solid fa-download"></i>&nbsp; Export Report</div>
+        </div>
+        <div class="dp-grid">
+          <div class="dp-col">
+            <div class="dp-card">
+              <h4>Monthly Revenue <span class="up">+24.6%</span></h4>
+              <div class="dp-big-num">$482,910</div>
+              <div class="dp-bars">
+                <i style="height:40%"></i><i style="height:60%"></i><i style="height:35%"></i>
+                <i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i>
+                <i style="height:70%"></i><i style="height:88%"></i><i style="height:60%"></i>
+                <i style="height:100%"></i><i style="height:75%"></i><i style="height:92%"></i>
+              </div>
+            </div>
+            <div class="dp-card">
+              <h4>Recent Activity</h4>
+              <div class="dp-list">
+                <div class="dp-list-item"><span class="dot"></span> Workflow "Lead Scoring" completed <span class="time">2m ago</span></div>
+                <div class="dp-list-item"><span class="dot" style="background:var(--accent)"></span> New document processed <span class="time">14m ago</span></div>
+                <div class="dp-list-item"><span class="dot" style="background:#3DDC97"></span> AI report generated <span class="time">41m ago</span></div>
+                <div class="dp-list-item"><span class="dot"></span> Integration synced with Slack <span class="time">1h ago</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="dp-col">
+            <div class="dp-card">
+              <h4>AI Assistant</h4>
+              <div class="dp-msg">
+                <div class="dp-avatar"></div>
+                <p>I've optimized your onboarding funnel — conversion is projected to increase by 18% this week.</p>
+              </div>
+              <div class="dp-msg">
+                <div class="dp-avatar" style="background:linear-gradient(135deg,var(--secondary),var(--primary))"></div>
+                <p>Great, deploy the change and notify the growth team.</p>
+              </div>
+            </div>
+            <div class="dp-card">
+              <h4>Task Completion</h4>
+              <div class="dp-big-num">94<span style="font-size:1.2rem">%</span></div>
+              <div class="dp-list">
+                <div class="dp-list-item"><span class="dot" style="background:#3DDC97"></span> Content Generation <span class="time">100%</span></div>
+                <div class="dp-list-item"><span class="dot"></span> Data Analysis <span class="time">88%</span></div>
+                <div class="dp-list-item"><span class="dot" style="background:var(--accent)"></span> Automations <span class="time">96%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits" id="benefits">
+    <div class="container benefits-grid">
+      <div class="benefit-illustration reveal">
+        <div class="orbit orbit-3"><div class="orbit-dot" style="background:var(--accent)"></div></div>
+        <div class="orbit orbit-2"><div class="orbit-dot" style="background:var(--secondary)"></div></div>
+        <div class="orbit orbit-1"><div class="orbit-dot"></div></div>
+        <div class="core"><i class="fa-solid fa-brain"></i></div>
+      </div>
+      <div>
+        <div class="eyebrow reveal">Why NovaMind</div>
+        <h2 class="reveal" style="font-size:clamp(1.9rem,3.6vw,2.6rem);font-weight:700;margin-bottom:20px;letter-spacing:-.02em;">Built to make every hour <span class="gradient-text">count</span></h2>
+        <div class="benefit-list">
+          <div class="benefit-item reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-clock"></i></div>
+            <div><h4>Save Time</h4><p>Automate the repetitive work so your team can focus on what actually moves the needle.</p></div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <div><h4>Increase Revenue</h4><p>Turn insights into action faster with AI that spots opportunities before you do.</p></div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-coins"></i></div>
+            <div><h4>Reduce Costs</h4><p>Replace manual overhead with intelligent automation that scales without scaling headcount.</p></div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+            <div><h4>24/7 AI</h4><p>Your AI workforce never sleeps, keeping operations running around the clock.</p></div>
+          </div>
+          <div class="benefit-item reveal">
+            <div class="benefit-icon"><i class="fa-solid fa-file-chart-column"></i></div>
+            <div><h4>Smart Reports</h4><p>Auto-generated reports that tell you exactly what happened and what to do next.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section class="integrations">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Integrations</div>
+        <h2>Works with the tools <span class="gradient-text">you already use</span></h2>
+        <p>Connect NovaMind to your favorite platforms in a couple of clicks.</p>
+      </div>
+      <div class="integration-grid stagger">
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-solid fa-atom"></i></div><span>OpenAI</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-brands fa-slack"></i></div><span>Slack</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-solid fa-note-sticky"></i></div><span>Notion</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-solid fa-bolt"></i></div><span>Zapier</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-brands fa-google-drive"></i></div><span>Google Drive</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-brands fa-github"></i></div><span>GitHub</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-brands fa-discord"></i></div><span>Discord</span></div>
+        <div class="integration-card glass reveal"><div class="integration-icon"><i class="fa-brands fa-stripe"></i></div><span>Stripe</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Testimonials</div>
+        <h2>Loved by teams <span class="gradient-text">worldwide</span></h2>
+      </div>
+      <div class="t-carousel reveal">
+        <div class="t-track" id="tTrack">
+          <div class="t-slide">
+            <div class="t-card glass">
+              <div class="t-stars">★★★★★</div>
+              <p class="t-quote">"NovaMind cut our operational overhead by nearly a third within the first quarter. The workflow builder alone paid for the platform."</p>
+              <div class="t-person">
+                <img class="t-avatar" src="https://i.pravatar.cc/80?img=32" alt="Sarah Bennett">
+                <div><b>Sarah Bennett</b><span>COO, Lumen Retail</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-slide">
+            <div class="t-card glass">
+              <div class="t-stars">★★★★★</div>
+              <p class="t-quote">"The AI analytics module surfaces things our data team would have taken weeks to find. It genuinely feels like having an extra analyst."</p>
+              <div class="t-person">
+                <img class="t-avatar" src="https://i.pravatar.cc/80?img=12" alt="Daniel Ortega">
+                <div><b>Daniel Ortega</b><span>Head of Growth, Fintra</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="t-slide">
+            <div class="t-card glass">
+              <div class="t-stars">★★★★★</div>
+              <p class="t-quote">"Implementation took an afternoon. Two months later, automation handles over half of our support volume without any drop in satisfaction."</p>
+              <div class="t-person">
+                <img class="t-avatar" src="https://i.pravatar.cc/80?img=47" alt="Priya Nair">
+                <div><b>Priya Nair</b><span>VP Operations, Clarive Health</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="t-dots" id="tDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">Pricing</div>
+        <h2>Simple pricing that <span class="gradient-text">scales with you</span></h2>
+        <p>Start free. Upgrade when you're ready. No hidden fees, cancel anytime.</p>
+      </div>
+      <div class="toggle-wrap reveal">
+        <span class="active-label" id="monthlyLabel">Monthly</span>
+        <div class="switch" id="billingSwitch"></div>
+        <span id="yearlyLabel">Yearly</span>
+        <span class="save-badge">Save 20%</span>
+      </div>
+      <div class="pricing-grid stagger">
+        <div class="price-card glass reveal">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price">$<span class="price-val" data-m="29" data-y="23">29</span><span>/ mo</span></div>
+          <p class="plan-desc">For individuals and small teams getting started with AI.</p>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> 1,000 AI actions / month</li>
+            <li><i class="fa-solid fa-check"></i> AI Chat &amp; Document AI</li>
+            <li><i class="fa-solid fa-check"></i> 3 team seats</li>
+            <li><i class="fa-solid fa-check"></i> Email support</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Start Free</a>
+        </div>
+        <div class="price-card glass highlighted reveal">
+          <div class="price-badge">Most Popular</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price">$<span class="price-val" data-m="79" data-y="63">79</span><span>/ mo</span></div>
+          <p class="plan-desc">For growing businesses ready to automate everything.</p>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> 25,000 AI actions / month</li>
+            <li><i class="fa-solid fa-check"></i> Full Workflow Builder</li>
+            <li><i class="fa-solid fa-check"></i> 20 team seats</li>
+            <li><i class="fa-solid fa-check"></i> Priority support</li>
+            <li><i class="fa-solid fa-check"></i> API &amp; integrations</li>
+          </ul>
+          <a href="#" class="btn btn-primary">Start Free</a>
+        </div>
+        <div class="price-card glass reveal">
+          <div class="plan-name">Enterprise</div>
+          <div class="plan-price">Custom</div>
+          <p class="plan-desc">For organizations that need scale, security, and control.</p>
+          <ul class="plan-features">
+            <li><i class="fa-solid fa-check"></i> Unlimited AI actions</li>
+            <li><i class="fa-solid fa-check"></i> Dedicated infrastructure</li>
+            <li><i class="fa-solid fa-check"></i> Unlimited seats</li>
+            <li><i class="fa-solid fa-check"></i> 24/7 dedicated support</li>
+            <li><i class="fa-solid fa-check"></i> Custom SLAs &amp; SSO</li>
+          </ul>
+          <a href="#" class="btn btn-ghost">Book Demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="eyebrow">FAQ</div>
+        <h2>Frequently asked <span class="gradient-text">questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>What is NovaMind AI?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>NovaMind AI is an all-in-one platform that helps businesses automate workflows, generate content, analyze data, and deploy AI agents without needing an engineering team.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>Do I need technical skills to use it?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>No. NovaMind's Workflow Builder is entirely visual, so teams of any technical background can design and launch automations in minutes.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>Can I integrate my existing tools?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>Yes. NovaMind connects natively with tools like Slack, Notion, Zapier, Google Drive, GitHub, Discord, and Stripe, plus a full REST API for anything else.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>Is there a free plan?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>You can start on the Starter plan free with no credit card required, and upgrade whenever your team is ready to scale.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>How secure is my data?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>NovaMind uses enterprise-grade encryption in transit and at rest, with SOC 2-aligned practices and optional SSO for Enterprise customers.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>Can NovaMind handle high volumes of tasks?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>Absolutely. The platform is built to run millions of automated actions monthly with 98% uptime reliability across our infrastructure.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>What kind of support do you offer?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>Starter includes email support, Pro includes priority support, and Enterprise customers get a dedicated support team available 24/7.</p></div>
+        </div>
+        <div class="faq-item glass reveal">
+          <div class="faq-q"><h4>Can I cancel anytime?</h4><div class="icon"><i class="fa-solid fa-plus"></i></div></div>
+          <div class="faq-a"><p>Yes, all plans are month-to-month with no long-term contracts, and you can cancel or change your plan at any time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="container">
+      <div class="cta-box glass reveal">
+        <h2>Ready to Transform <span class="gradient-text">Your Business?</span></h2>
+        <p>Join thousands of teams already running smarter with NovaMind AI.</p>
+        <a href="#pricing" class="btn btn-primary">Start Free Today <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo"><div class="logo-mark"></div>NovaMind AI</a>
+        <p>The future works with you. NovaMind AI helps businesses automate, analyze, and grow with next-generation artificial intelligence.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Stay updated</h5>
+        <p style="color:var(--text-dim);font-size:.85rem;margin-bottom:14px;">Product news and AI insights, monthly.</p>
+        <form class="newsletter-form" onsubmit="return false;">
+          <input type="email" placeholder="you@company.com" required aria-label="Email address">
+          <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-arrow-right"></i></button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 NovaMind AI. All rights reserved.</span>
+      <div class="legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden');},900);
+});
+
+// Particles
+const pWrap=document.getElementById('particles');
+for(let i=0;i<50;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.left=Math.random()*100+'%';
+  p.style.top=Math.random()*100+'%';
+  p.style.animationDuration=(12+Math.random()*14)+'s';
+  p.style.animationDelay=(Math.random()*14)+'s';
+  pWrap.appendChild(p);
+}
+
+// Cursor glow
+const glow=document.getElementById('cursor-glow');
+window.addEventListener('mousemove',e=>{
+  glow.style.transform=`translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
+});
+
+// Scroll progress + header state
+const header=document.getElementById('header');
+const progress=document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const scrolled=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  progress.style.width=scrolled+'%';
+  header.classList.toggle('scrolled',h.scrollTop>20);
+});
+
+// Mobile nav
+const navToggle=document.getElementById('navToggle');
+const navLinks=document.getElementById('navLinks');
+navToggle.addEventListener('click',()=>{
+  navLinks.classList.toggle('open');
+  navToggle.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Reveal on scroll
+const revealEls=document.querySelectorAll('.reveal, .reveal-blur');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}
+  });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// Counter animation
+const counters=document.querySelectorAll('.counter');
+const counterIO=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target;
+      const target=+el.dataset.target;
+      let start=0;
+      const duration=1800;
+      const startTime=performance.now();
+      function tick(now){
+        const progressT=Math.min((now-startTime)/duration,1);
+        const eased=1-Math.pow(1-progressT,3);
+        const val=Math.floor(eased*target);
+        el.textContent=target>=1000000?(val/1000000).toFixed(1)+'M':target>=1000?val.toLocaleString():val;
+        if(progressT<1)requestAnimationFrame(tick);
+        else el.textContent=target>=1000000?(target/1000000).toFixed(1)+'M+':target>=1000?target.toLocaleString()+'+':target+'%';
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=>counterIO.observe(c));
+
+// Button ripple
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const rect=this.getBoundingClientRect();
+    const ripple=document.createElement('span');
+    ripple.className='ripple';
+    ripple.style.left=(e.clientX-rect.left)+'px';
+    ripple.style.top=(e.clientY-rect.top)+'px';
+    this.appendChild(ripple);
+    setTimeout(()=>ripple.remove(),650);
+  });
+});
+
+// Testimonial carousel
+const tTrack=document.getElementById('tTrack');
+const tSlides=document.querySelectorAll('.t-slide');
+const tDotsWrap=document.getElementById('tDots');
+let tIndex=0;
+tSlides.forEach((_,i)=>{
+  const dot=document.createElement('button');
+  if(i===0)dot.classList.add('active');
+  dot.addEventListener('click',()=>{tIndex=i;updateCarousel();});
+  tDotsWrap.appendChild(dot);
+});
+function updateCarousel(){
+  tTrack.style.transform=`translateX(-${tIndex*100}%)`;
+  [...tDotsWrap.children].forEach((d,i)=>d.classList.toggle('active',i===tIndex));
+}
+setInterval(()=>{
+  tIndex=(tIndex+1)%tSlides.length;
+  updateCarousel();
+},5000);
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+  });
+});
+
+// Pricing toggle
+const billingSwitch=document.getElementById('billingSwitch');
+const monthlyLabel=document.getElementById('monthlyLabel');
+const yearlyLabel=document.getElementById('yearlyLabel');
+let yearly=false;
+billingSwitch.addEventListener('click',()=>{
+  yearly=!yearly;
+  billingSwitch.classList.toggle('on',yearly);
+  monthlyLabel.classList.toggle('active-label',!yearly);
+  yearlyLabel.classList.toggle('active-label',yearly);
+  document.querySelectorAll('.price-val').forEach(el=>{
+    if(el.dataset.m==='undefined')return;
+    el.textContent=yearly?el.dataset.y:el.dataset.m;
+  });
+});
+
+// Smooth anchor scroll offset (accounts for fixed header)
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const id=this.getAttribute('href');
+    if(id.length>1){
+      const target=document.querySelector(id);
+      if(target){
+        e.preventDefault();
+        const top=target.getBoundingClientRect().top+window.scrollY-84;
+        window.scrollTo({top,behavior:'smooth'});
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
